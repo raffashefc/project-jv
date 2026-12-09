@@ -1,5 +1,6 @@
 package com.elastech.emprestimos.model;
 
+import com.elastech.emprestimos.exception.ConflitoException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -26,6 +27,19 @@ public class Equipamento {
     private boolean disponivel = true;
 
     public Equipamento() {
+    }
+
+    // R4: só se empresta equipamento disponível
+    public void emprestar() {
+        if (!disponivel) {
+            throw new ConflitoException("Equipamento indisponível");
+        }
+        disponivel = false;
+    }
+
+    // R7 (parte do equipamento): volta a ficar disponível
+    public void devolver() {
+        disponivel = true;
     }
 
     public Long getId() {
