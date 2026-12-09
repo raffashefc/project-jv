@@ -27,7 +27,11 @@ public class EmprestimoService {
         this.colaboradorRepository = colaboradorRepository;
     }
 
-    public List<Emprestimo> listar() {
+    // R8: com ?atrasados=true, só os atrasados (Boolean.TRUE.equals evita NullPointerException)
+    public List<Emprestimo> listar(Boolean atrasados) {
+        if (Boolean.TRUE.equals(atrasados)) {
+            return repository.findByDataDevolucaoIsNullAndDataPrevistaDevolucaoBefore(LocalDate.now());
+        }
         return repository.findAll();
     }
 

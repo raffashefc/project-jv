@@ -31,9 +31,10 @@ public class EmprestimoController {
         return service.emprestar(equipamentoId, colaboradorId);
     }
 
+    // GET /emprestimos e GET /emprestimos?atrasados=true
     @GetMapping
-    public List<Emprestimo> listar() {
-        return service.listar();
+    public List<Emprestimo> listar(@RequestParam(required = false) Boolean atrasados) {
+        return service.listar(atrasados);
     }
 
     @GetMapping("/{id}")

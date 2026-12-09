@@ -45,6 +45,16 @@ public class Emprestimo {
         dataDevolucao = data;
     }
 
+    // R8: atrasado = ainda não voltou E o prazo já passou (no dia do prazo ainda dá tempo)
+    public boolean estaAtrasadoEm(LocalDate data) {
+        return dataDevolucao == null && dataPrevistaDevolucao.isBefore(data);
+    }
+
+    // aparece no JSON como "atrasado", sem coluna no banco
+    public boolean isAtrasado() {
+        return estaAtrasadoEm(LocalDate.now());
+    }
+
     // só getters: as datas mudam apenas pelos métodos acima
     public Long getId() {
         return id;
