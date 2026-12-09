@@ -1,5 +1,6 @@
 package com.elastech.emprestimos.service;
 
+import com.elastech.emprestimos.exception.ConflitoException;
 import com.elastech.emprestimos.exception.NaoEncontradoException;
 import com.elastech.emprestimos.model.Emprestimo;
 import com.elastech.emprestimos.model.Equipamento;
@@ -55,7 +56,11 @@ public class EmprestimoService {
         if (!colaboradorRepository.existsById(colaboradorId)) {
             throw new NaoEncontradoException("Colaborador não encontrado");
         }
+        // R10: quem está com empréstimo atrasado não pega outro
         LocalDate hoje = LocalDate.now();
+        if (repository.existsByColaboradorIdAndDataDevolucaoIsNullAndDataPrevistaDevolucaoBefore(colaboradorId, hoje)) {
+            throw new ConflitoException("Colaborador tem empréstimo atrasado");
+        }
 
         // 2. as regras da entidade: R4 no equipamento, R5 nas datas
         equipamento.emprestar();

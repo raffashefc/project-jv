@@ -17,4 +17,7 @@ public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
 
     // R8 (filtro): não devolvidos com prazo antes da data
     List<Emprestimo> findByDataDevolucaoIsNullAndDataPrevistaDevolucaoBefore(LocalDate data);
+
+    // R10: essa pessoa tem algum empréstimo atrasado?
+    boolean existsByColaboradorIdAndDataDevolucaoIsNullAndDataPrevistaDevolucaoBefore(Long colaboradorId, LocalDate data);
 }
