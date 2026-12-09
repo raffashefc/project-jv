@@ -65,7 +65,7 @@ public class EmprestimoService {
     @Transactional
     public Emprestimo devolver(Long id) {
         Emprestimo emprestimo = buscar(id);
-        emprestimo.devolver(LocalDate.now()); // R7: guarda a data da devolução
+        emprestimo.devolver(LocalDate.now()); // R6 e a data da R7
 
         Equipamento equipamento = equipamentoRepository.findById(emprestimo.getEquipamentoId())
                 .orElseThrow(() -> new NaoEncontradoException("Equipamento não encontrado"));

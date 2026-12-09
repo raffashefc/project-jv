@@ -1,5 +1,6 @@
 package com.elastech.emprestimos.model;
 
+import com.elastech.emprestimos.exception.ConflitoException;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -36,8 +37,11 @@ public class Emprestimo {
         this.dataPrevistaDevolucao = hoje.plusDays(DIAS_DE_EMPRESTIMO);
     }
 
-    // R7: registra a data em que o equipamento voltou
+    // R6 (não devolve duas vezes) e a data da R7
     public void devolver(LocalDate data) {
+        if (dataDevolucao != null) {
+            throw new ConflitoException("Empréstimo já devolvido");
+        }
         dataDevolucao = data;
     }
 
