@@ -42,6 +42,7 @@ public class EquipamentoService {
             throw new ConflitoException("Patrimônio já cadastrado");
         }
         equipamento.setId(null);         // o id quem gera é o banco
+        equipamento.setDisponivel(true); // R2: nasce disponível, mesmo que o JSON mande false
         return repository.save(equipamento);
     }
 
