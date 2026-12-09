@@ -3,6 +3,7 @@ package com.elastech.emprestimos.controller;
 import com.elastech.emprestimos.model.Equipamento;
 import com.elastech.emprestimos.model.TipoEquipamento;
 import com.elastech.emprestimos.service.EquipamentoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -41,7 +42,7 @@ public class EquipamentoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Equipamento cadastrar(@RequestBody Equipamento equipamento) {
+    public Equipamento cadastrar(@RequestBody @Valid Equipamento equipamento) {
         return service.cadastrar(equipamento);
     }
 

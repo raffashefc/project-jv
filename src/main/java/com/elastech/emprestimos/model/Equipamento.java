@@ -8,6 +8,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Equipamento {
@@ -16,11 +18,14 @@ public class Equipamento {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "O patrimônio é obrigatório")
     @Column(unique = true)
     private String patrimonio;
 
+    @NotBlank(message = "O nome é obrigatório")
     private String nome;
 
+    @NotNull(message = "O tipo é obrigatório")
     @Enumerated(EnumType.STRING) // grava "NOTEBOOK" no banco, e não o número 0
     private TipoEquipamento tipo;
 
