@@ -12,6 +12,9 @@ public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
     // histórico da pessoa
     List<Emprestimo> findByColaboradorId(Long colaboradorId);
 
+    // R9: o equipamento já teve algum empréstimo?
+    boolean existsByEquipamentoId(Long equipamentoId);
+
     // R8 (filtro): não devolvidos com prazo antes da data
     List<Emprestimo> findByDataDevolucaoIsNullAndDataPrevistaDevolucaoBefore(LocalDate data);
 }

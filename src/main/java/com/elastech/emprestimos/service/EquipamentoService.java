@@ -4,6 +4,7 @@ import com.elastech.emprestimos.exception.ConflitoException;
 import com.elastech.emprestimos.exception.NaoEncontradoException;
 import com.elastech.emprestimos.model.Equipamento;
 import com.elastech.emprestimos.model.TipoEquipamento;
+import com.elastech.emprestimos.repository.EmprestimoRepository;
 import com.elastech.emprestimos.repository.EquipamentoRepository;
 import org.springframework.stereotype.Service;
 
@@ -13,9 +14,11 @@ import java.util.List;
 public class EquipamentoService {
 
     private final EquipamentoRepository repository;
+    private final EmprestimoRepository emprestimoRepository; // usado na R9
 
-    public EquipamentoService(EquipamentoRepository repository) {
+    public EquipamentoService(EquipamentoRepository repository, EmprestimoRepository emprestimoRepository) {
         this.repository = repository;
+        this.emprestimoRepository = emprestimoRepository;
     }
 
     public List<Equipamento> listar(TipoEquipamento tipo, Boolean disponivel) {
@@ -56,6 +59,10 @@ public class EquipamentoService {
 
     public void remover(Long id) {
         Equipamento equipamento = buscar(id);
+        // R9: quem tem histórico não sai
+        if (emprestimoRepository.existsByEquipamentoId(id)) {
+            throw new ConflitoException("Equipamento tem empréstimos registrados");
+        }
         repository.delete(equipamento);
     }
 }
