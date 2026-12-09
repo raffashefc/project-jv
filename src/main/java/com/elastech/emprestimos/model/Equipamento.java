@@ -37,6 +37,11 @@ public class Equipamento {
         disponivel = false;
     }
 
+    // R7 (parte do equipamento): volta a ficar disponível
+    public void devolver() {
+        disponivel = true;
+    }
+
     public Long getId() {
         return id;
     }

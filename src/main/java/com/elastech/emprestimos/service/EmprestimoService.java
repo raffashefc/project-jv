@@ -61,4 +61,17 @@ public class EmprestimoService {
         equipamentoRepository.save(equipamento);
         return repository.save(emprestimo);
     }
+
+    @Transactional
+    public Emprestimo devolver(Long id) {
+        Emprestimo emprestimo = buscar(id);
+        emprestimo.devolver(LocalDate.now()); // R7: guarda a data da devolução
+
+        Equipamento equipamento = equipamentoRepository.findById(emprestimo.getEquipamentoId())
+                .orElseThrow(() -> new NaoEncontradoException("Equipamento não encontrado"));
+        equipamento.devolver();               // R7: volta a ficar disponível
+
+        equipamentoRepository.save(equipamento);
+        return repository.save(emprestimo);
+    }
 }

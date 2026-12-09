@@ -36,7 +36,12 @@ public class Emprestimo {
         this.dataPrevistaDevolucao = hoje.plusDays(DIAS_DE_EMPRESTIMO);
     }
 
-    // só getters: as datas vão mudar pelos métodos das regras
+    // R7: registra a data em que o equipamento voltou
+    public void devolver(LocalDate data) {
+        dataDevolucao = data;
+    }
+
+    // só getters: as datas mudam apenas pelos métodos acima
     public Long getId() {
         return id;
     }
