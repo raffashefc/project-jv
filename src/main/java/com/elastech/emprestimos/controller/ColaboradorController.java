@@ -4,6 +4,7 @@ import com.elastech.emprestimos.model.Colaborador;
 import com.elastech.emprestimos.model.Emprestimo;
 import com.elastech.emprestimos.service.ColaboradorService;
 import com.elastech.emprestimos.service.EmprestimoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,7 +31,7 @@ public class ColaboradorController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Colaborador cadastrar(@RequestBody Colaborador colaborador) {
+    public Colaborador cadastrar(@RequestBody @Valid Colaborador colaborador) {
         return service.cadastrar(colaborador);
     }
 
