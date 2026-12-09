@@ -1,5 +1,6 @@
 package com.elastech.emprestimos.service;
 
+import com.elastech.emprestimos.exception.ConflitoException;
 import com.elastech.emprestimos.exception.NaoEncontradoException;
 import com.elastech.emprestimos.model.Colaborador;
 import com.elastech.emprestimos.repository.ColaboradorRepository;
@@ -26,6 +27,10 @@ public class ColaboradorService {
     }
 
     public Colaborador cadastrar(Colaborador colaborador) {
+        // R3: e-mail não se repete
+        if (repository.existsByEmail(colaborador.getEmail())) {
+            throw new ConflitoException("E-mail já cadastrado");
+        }
         colaborador.setId(null);
         return repository.save(colaborador);
     }
