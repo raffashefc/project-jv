@@ -1,5 +1,6 @@
 package com.elastech.emprestimos.service;
 
+import com.elastech.emprestimos.exception.ConflitoException;
 import com.elastech.emprestimos.exception.NaoEncontradoException;
 import com.elastech.emprestimos.model.Equipamento;
 import com.elastech.emprestimos.model.TipoEquipamento;
@@ -36,6 +37,10 @@ public class EquipamentoService {
     }
 
     public Equipamento cadastrar(Equipamento equipamento) {
+        // R1: patrimônio não se repete
+        if (repository.existsByPatrimonio(equipamento.getPatrimonio())) {
+            throw new ConflitoException("Patrimônio já cadastrado");
+        }
         equipamento.setId(null);         // o id quem gera é o banco
         return repository.save(equipamento);
     }
