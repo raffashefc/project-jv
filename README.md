@@ -80,7 +80,55 @@ O histórico do Git segue as partes do enunciado. Cada parte foi feita na branch
 | #4 | Parte 4: services, controllers e um commit por regra (R1 a R10) |
 | #5 | Bônus: Swagger, Actuator, validação, tratamento de erros, Dockerfile e CI |
 | #6 | Testes: um commit por classe |
-| #7 | Documentação |
+| #7 | Documentação e evolução do projeto |
+
+## Evolução do projeto
+
+Ideias para os próximos passos, da mais simples para a mais trabalhosa. Nada disso está feito ainda: é um roteiro de estudo.
+
+### 1. Front-end
+
+Hoje a API só é usada pelo Swagger ou pelo Postman. Um front deixaria qualquer pessoa da empresa usar o sistema pelo navegador.
+
+- **Primeira versão:** HTML, CSS e JavaScript puro, com `fetch` chamando a API. Dá para colocar os arquivos em `src/main/resources/static` e o próprio Spring serve as páginas, sem projeto separado.
+- **Versão mais completa:** um projeto em React (com Vite) ou Angular, em outro repositório ou numa pasta `frontend/`.
+- **Telas sugeridas:**
+  - lista de equipamentos com filtro por tipo e disponibilidade;
+  - cadastro de equipamento e de colaborador;
+  - botão "Emprestar" e botão "Devolver";
+  - painel de atrasados em destaque, usando a rota `?atrasados=true`.
+- **O que muda no back-end:** se o front rodar em outro endereço (por exemplo `localhost:5173`), é preciso liberar o CORS com `@CrossOrigin` ou com uma configuração global.
+
+### 2. Banco de dados de verdade
+
+- Trocar o H2 por **PostgreSQL**: o Render oferece um banco Postgres gratuito.
+- Usar **Flyway** para versionar as tabelas com scripts SQL, em vez de deixar o `ddl-auto=update` criar tudo sozinho.
+- Rodar a API e o banco juntos com **Docker Compose**.
+
+### 3. Melhorias na API
+
+- **Relacionamento `@ManyToOne`** (bônus N3): o `Emprestimo` passaria a guardar o `Equipamento` e o `Colaborador` em vez de só os ids.
+- **Paginação** nas listas com `Pageable` (`?page=0&size=20`), para quando houver muitos registros.
+- **Estado do equipamento na devolução:** registrar se voltou com defeito e criar a situação "em manutenção".
+- **Reserva:** permitir reservar um equipamento que ainda está emprestado.
+- **Renovação:** estender o prazo de um empréstimo uma vez, se não estiver atrasado.
+
+### 4. Segurança
+
+- **Login com JWT** (bônus N3) usando Spring Security.
+- **Perfis de acesso:** quem é do TI cadastra e empresta; o colaborador só vê os próprios empréstimos.
+
+### 5. Automação e relatórios
+
+- **Aviso de atraso:** uma tarefa agendada com `@Scheduled` que roda todo dia e envia um e-mail para quem passou do prazo.
+- **Relatórios:** equipamentos mais emprestados, tempo médio de uso, atrasos por mês, com exportação em CSV.
+
+### 6. Qualidade e deploy
+
+- **Cache do Maven no CI:** adicionar `cache: maven` no `setup-java` do `ci.yml`, para não baixar todas as dependências a cada execução.
+- **Cobertura de testes** com JaCoCo, mostrando no CI quanto do código os testes exercitam.
+- **Testes dos services** com Mockito, isolando as regras de negócio do banco.
+- **Deploy automático** no Render a cada merge na `main`.
 
 ## Versões
 
