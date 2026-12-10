@@ -4,12 +4,12 @@ API REST para controlar o empréstimo de equipamentos da empresa (notebooks, mon
 
 **Stack:** Java 21 · Spring Boot 3.5 · Spring Web · Spring Data JPA · H2 (arquivo) · Bean Validation · springdoc (Swagger) · Actuator · JUnit 5 + MockMvc · Docker
 
-> **Link do deploy (Render):** https://project-jv.onrender.com/swagger-ui.html (plano gratuito: a primeira chamada depois de um tempo parado leva cerca de 1 minuto)
+> **Link do deploy (Render):** https://sistema-emprestimos-equipamento.onrender.com (a raiz abre o Swagger; plano gratuito: a primeira chamada depois de um tempo parado leva cerca de 1 minuto)
 
 ## Como rodar
 
 ```powershell
-git clone https://github.com/raffashefc/project-jv.git
+git clone https://github.com/raffashefc/sistema-emprestimos-equipamento.git
 ```
 
 **IntelliJ (JDK 21):** abrir a pasta e dar play em `EmprestimosApplication`.
