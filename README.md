@@ -4,7 +4,7 @@ API REST para controlar o empréstimo de equipamentos da empresa (notebooks, mon
 
 **Stack:** Java 21 · Spring Boot 3.5 · Spring Web · Spring Data JPA · H2 (arquivo) · Bean Validation · springdoc (Swagger) · Actuator · JUnit 5 + MockMvc · Docker
 
-> **Link do deploy (Render):** _preencher depois do deploy_ → `https://SEU-APP.onrender.com/swagger-ui.html`
+> **Link do deploy (Render):** https://project-jv.onrender.com/swagger-ui.html (plano gratuito: a primeira chamada depois de um tempo parado leva cerca de 1 minuto)
 
 ## Como rodar
 
