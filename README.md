@@ -6,6 +6,8 @@ API REST para controlar o empréstimo de equipamentos da empresa (notebooks, mon
 
 > **Link do deploy (Render):** https://sistema-emprestimos-equipamento.onrender.com (a raiz abre o Swagger; plano gratuito: a primeira chamada depois de um tempo parado leva cerca de 1 minuto)
 
+> **Vídeo de demonstração (1min39s):** [docs/video/demonstracao.mp4](docs/video/demonstracao.mp4) · roteiro da narração em [docs/video/ROTEIRO.md](docs/video/ROTEIRO.md)
+
 ## Como rodar
 
 ```powershell
